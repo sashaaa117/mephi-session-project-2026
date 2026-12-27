@@ -1,0 +1,7 @@
+Иденти | Командная строка                                        | Дата и время     | Действия       | Изменен
+--------------------------------------------------------------------------------------------------------------
+     5 | install -y nginx libcap-ng-utils                        | 2026-12-27 17:31 | Install        |    5   
+     4 | update -y                                               | 2026-12-27 16:51 | I, O, U        |  516 E<
+     3 | autoremove -y --setopt=metadata_expire=-1               | 2026-11-12 16:43 | Removed        |    1 ><
+     2 | remove -y --setopt=metadata_expire=-1 open-vm-tools spi | 2026-11-12 16:42 | Removed        |    2 >E
+     1 |                                                         | 2026-11-12 16:24 | Install        | 1848 EE

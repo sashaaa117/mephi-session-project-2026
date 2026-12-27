@@ -1,0 +1,175 @@
+    1  whoami
+    2  visudo - c
+    3  visudo -c
+    4  sudo -i -U user1
+    5  sudo -l -U user1
+    6  cat /root/user1-time
+    7  intall -o root -g root -m 440 /root/user1-time /etc/sudoers.d/user1-time
+    8  install -o root -g root -m 440 /root/user1-time /etc/sudoers.d/user1-time
+    9  visudo -c
+   10  sudo -l -U user1 | tee /root/sudo-permissions.out
+   11  timedatectl set-ntp false
+   12  su - user1
+   13  cp /home/user1/sudo-time-test.out /root/sudo-time-test.out
+   14  timedatectl set-ntp true
+   15  timedatectl status
+   16  history > root/history.out
+   17  history > /root/history.out
+    1  whoami
+    2  visudo - c
+    3  visudo -c
+    4  sudo -i -U user1
+    5  sudo -l -U user1
+    6  cat /root/user1-time
+    7  intall -o root -g root -m 440 /root/user1-time /etc/sudoers.d/user1-time
+    8  install -o root -g root -m 440 /root/user1-time /etc/sudoers.d/user1-time
+    9  visudo -c
+   10  sudo -l -U user1 | tee /root/sudo-permissions.out
+   11  timedatectl set-ntp false
+   12  su - user1
+   13  cp /home/user1/sudo-time-test.out /root/sudo-time-test.out
+   14  timedatectl set-ntp true
+   15  timedatectl status
+   16  history > root/history.out
+   17  history > /root/history.out
+   18  ls -l /root/*.out
+   19  tar -czf /home/user1/lab-results.tar.gz. -C /root --wildcards '*.out'
+   20  chown user1 /home/user1/lab-results.tar.gz
+   21  cd /root
+   22  tar -czf /home/user1/lab-results.tar.gz *.out
+   23  chown user1 /home/user1/lab-results.tar.gz
+   24  tar -tzf /home/user1/lab-results.tar.gz
+   25  echo '374808'
+   26  reboot
+   27  dnf install -y nginx libcap-ng-utils
+   28  dnf install -y acl libcap policycoreutils-python-utils dnf-plugins-core git curl
+   29  dnf download --destdir=/tmp tcpdump
+   30  ls /tmp/tcpdump*.rpm
+   31  rpm -Uvh /tmp/tcpdump*.rpm
+   32  rpm -Uvh /tmp/tcpdump*x86_64.rpm
+   33  rpm -q tcpdump
+   34  mkdir -p /root/mephi-results
+   35  dnf history > /root/mephi-results/dnf.out
+   36  poweroff
+   37  lsblk
+   38  fdisk /dev/sdb
+   39  lsblk -f
+   40  fdisk /dev/sdb
+   41  lsblk
+   42  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   43  mkdir -p /mephi-web
+   44  cp /etc/fstab /etc/fstab.bak
+   45  echo 'LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2' >> /etc/fstab
+   46  systemctl daemon-reload
+   47  mount /mephi-web
+   48  df -h /mephi-web
+   49  lsblk -f
+   50  systemctl enable --now nginx
+   51  systemctl status nginx --no-pager
+   52  mkdir -p /root/mephi-results
+   53  journalctl -u nginx -b > /root/mephi-results/journalctl.out
+   54  curl http://localhost/
+   55  journalctl -u nginx -b > /root/mephi-results/journalctl.out
+   56  groupadd developers
+   57  groupadd -g 4444 curators
+   58  useradd -m -u 5501 -G developers -s /bin/bash user 1
+   59  useradd -m -u 5501 -G developers -s /bin/bash user 2
+   60  useradd -m -u 5501 -G developers -s /bin/bash user 3
+   61  useradd -m -g curators -s /sbin/nologin curator1
+   62  useradd -m -g curators -s /sbin/nologin curator2
+   63  useradd -m -g curators -s /sbin/nologin curator3
+   64  id curator 1
+   65  id user1
+   66  id user2
+   67  getent group developers
+   68  geten group curators
+   69  getent group curators
+   70  id curator 1
+   71  id curator1
+   72  id curator2
+   73  id user3
+   74  getent passwd 5501 5502 5503
+   75  useradd -m -u 5502 -G developers -s /bin/bash user 2
+   76  useradd -m -u 5503 -G developers -s /bin/bash user 3
+   77  usermod -aG developers user1
+   78  id curator1
+   79  id curator2
+   80  id user1
+   81  id user2
+   82  useradd -m -u 5502 -G developers -s /bin/bash user2
+   83  useradd -m -u 5503 -G developers -s /bin/bash user3
+   84  id user2
+   85  id user3
+   86  mkdir -p /data/mephi-2026
+   87  chown root:developers /data/mephi-2026
+   88  chmod 2770 /data/mephi-2026
+   89  setfacl -m g:curators:rx /data/mephi-2026
+   90  setafcl -d -m::rwx /data/mephi-2026
+   91  ta/mephi-2026
+   92  setfacl -d -m u::rwx /data/mephi-2026
+   93  setfacl -d -m g::rwx /data/mephi-2026
+   94  setfacl -d -m g:curators:rx /data/mephi-2026
+   95  setfacl -d -m m::rwx /data/mephi-2026
+   96  setfacl -d -m o::--- /data/mephi-2026
+   97  sudo -u user1 sh-c 'echo "TEst project" > /data/mephi-2026/test.txt'
+   98  sudo -u user1 sh -c 'echo "TEst project" > /data/mephi-2026/test.txt'
+   99  getfacl /data/mephi-2026
+  100  getfacl /data/mephi-2026 > /root/mephi-results/acl.out
+  101  chmod u-s /usr/sbin/tcpdump
+  102  setcap cap_net_raw,cap_net_admin=ep /usr/sbin/tcpdump
+  103  getcap /usr/sbin/tcpdump > /root/mephi-results/getcap.out
+  104  sudo -u user1 tcpdump -i any -c 3
+  105  getenforce
+  106  getenforce > /root/mephi-results/getenforce.out
+  107  cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
+  108  sed -i 's|/usr/share/nginx/html|/mephi-web|g' /etc/nginx/nginx.conf
+  109  semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
+  110  restorecon -Rv /mephi-web
+  111  chmod 755 /mephi-web
+  112  nginx -t && systemctl restart nginx
+  113  sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS  90/' /etc/login.defs
+  114  chage -M 90 user1
+  115  chage -M 90 user2
+  116  chage -M 90 user3
+  117  chage -M 90 curator1
+  118  chage -M 90 curator2
+  119  printf '\nminlen = 12\ndcredit = 0\nucredit = 0\nlcredit = 0\nocredit = 0\n' >> /etc/security/pwquality.conf
+  120  passwd user2
+  121  passwd user3
+  122  echo 'Hello from student: 265313' > /mephi-web/index.html
+  123  chmod 644 /mephi-web/index.html
+  124  restorecon -v /mephi-web/index.html
+  125  systemctl restart nginx
+  126  clear
+  127  hostname
+  128  curl http://localhost/
+  129  curl http://localhost/ > /root/mephi-results/curl.out
+  130  ls -lh /root/mephi-results
+  131  id user1
+  132  id user2
+  133  id user3
+  134  getent group curators
+  135  findmnt /mephi-web
+  136  [200~history > /root/mephi-results/history.out~
+  137  getent passwd 5501
+  138  usermod -u 5501 user1
+  139  chown user1 /data/mephi-2026/test.txt
+  140  id user1
+  141  reboot
+  142  [200~cd /root/mephi-results
+  143  ping -c 4 8.8.8.8 > ping.out
+  144  stat /data/mephi-2026 > stat.out
+  145  stat /mephi-web >> stat.out
+  146  getcap /usr/sbin/tcpdump > getcap.out
+  147  dnf history > dnf.out
+  148  journalctl -u nginx -b > journalctl.out
+  149  getenforce > getenforce.out
+  150  curl -s http://localhost/ > curl.out
+  151  cp /etc/fstab .
+  152  cp /etc/passwd .
+  153  cp /etc/group .
+  154  cp /etc/security/pwquality.conf .
+  155  cp /etc/login.defs .
+  156  cp /etc/nginx/nginx.conf .
+  157  awk -F: 'BEGIN{OFS=":"} {$2="REDACTED"; print}' /etc/shadow > shadow
+  158  history >> history.out
